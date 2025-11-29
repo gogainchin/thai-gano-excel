@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Thai Gano Excel</title>
+    <meta charset="utf-8">
+
+	<meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="user-scalable=no, initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:"> -->
+
+    <link rel="icon" href="img/icon.png">
+
+<!--===============================================================================================-->	
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="fonts/iconic/css/material-design-iconic-font.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">
+<!--===============================================================================================-->	
+	<link rel="stylesheet" type="text/css" href="vendor/css-hamburgers/hamburgers.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/animsition/css/animsition.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="vendor/select2/select2.min.css">
+<!--===============================================================================================-->	
+	<link rel="stylesheet" type="text/css" href="vendor/daterangepicker/daterangepicker.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="css/util.css">
+	<link rel="stylesheet" type="text/css" href="css/main.css">
+<!--===============================================================================================-->
+</head>
+<style>
+ .checkbox-wrapper-29 {
+    --size: 1rem;
+    --background: #fff;
+    font-size: var(--size);
+  }
+
+  .checkbox-wrapper-29 *,
+  .checkbox-wrapper-29 *::after,
+  .checkbox-wrapper-29 *::before {
+    box-sizing: border-box;
+  }
+
+  .checkbox-wrapper-29 input[type="checkbox"] {
+    visibility: hidden;
+    display: none;
+  }
+
+  .checkbox-wrapper-29 .checkbox__label {
+    width: var(--size);
+  }
+
+  .checkbox-wrapper-29 .checkbox__label:before {
+    content: ' ';
+    display: block;
+    height: var(--size);
+    width: var(--size);
+    position: absolute;
+    top: calc(var(--size) * 0.125);
+    left: 0;
+    background: var(--background);  
+  }
+
+  .checkbox-wrapper-29 .checkbox__label:after {
+    content: ' ';
+    display: block;
+    height: var(--size);
+    width: var(--size);
+    border: calc(var(--size) * .14) solid #000;
+    transition: 200ms;
+    position: absolute;
+    top: calc(var(--size) * 0.125);
+    left: 0;
+    background: var(--background);  
+  }
+
+  .checkbox-wrapper-29 .checkbox__label:after {
+    transition: 100ms ease-in-out;
+  }
+
+  .checkbox-wrapper-29 .checkbox__input:checked ~ .checkbox__label:after {
+    border-top-style: none; 
+    border-right-style: none;
+    -ms-transform: rotate(-45deg); /* IE9 */
+    transform: rotate(-45deg);
+    height: calc(var(--size) * .5);
+    border-color: green;
+  }
+
+  .checkbox-wrapper-29 .checkbox {
+    position: relative;
+    display: flex;
+    cursor: pointer;
+    /* Mobile Safari: */
+    -webkit-tap-highlight-color: rgba(0,0,0,0);   
+  }
+
+  .checkbox-wrapper-29 .checkbox__label:after:hover,
+  .checkbox-wrapper-29 .checkbox__label:after:active {
+     border-color: green; 
+  }
+
+  .checkbox-wrapper-29 .checkbox__label {
+    margin-right: calc(var(--size) * 0.45);
+  }
+</style>
+<body>
+	<!-- <div class="app">
+        <div id="deviceready"> -->
+
+	<div class="limiter">
+		<div class="container-login100">
+			<div class="wrap-login100">
+                <div style="display: flex; margin:12px; justify-content: flex-end;">
+                    <button id="btn-en" style="padding: 5px 10px; margin: 0 5px; border: 1px solid black; border-radius: 5px; background-color: blue; color: white; cursor: pointer; font-size: 12px;">EN</button>
+                    <button id="btn-th" style="padding: 5px 10px; margin: 0 5px; border: 1px solid black; border-radius: 5px; background-color: white; color: black; cursor: pointer; font-size: 12px;">TH</button>
+                </div>
+				<form class="login100-form validate-form">
+					<span class="login100-form-title p-b-26">
+                        <img src="img/logo.png" style="width:auto; height: auto;"></img>
+					</span>
+
+					<div class="wrap-input100 validate-input wordingchanges" data-validate = "Enter Identity No กรอกเลขประจำตัวประชาชน">
+						<input class="input100" style="height: 70px;" type="text" id="ic" name="ic" oninput="this.value = this.value.replace(/\D/g, '')">
+						<span class="focus-input100" data-placeholder="Enter Identity No กรอกเลขประจำตัวประชาชน"></span>
+					</div>
+                      
+
+					<p id="msg" style="color: red;"></p>
+
+					<div class="container-login100-form-btn">
+						<div class="wrap-login100-form-btn">
+							<div class="login100-form-bgbtn"></div>
+							<button type="button" class="login100-form-btn translatedText" id="loginBtn">Get Login Credential</button>
+						</div>
+					</div>
+
+                    <div style="padding: 12px;text-align: right;">
+                        <a href="index.html"><span class="translatedText">Back to login</span></a>
+                    </div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+    <!-- end app / device ready -->
+    <!-- </div>
+</div> -->
+	
+
+	<!-- <div id="dropDownSelect1"></div> -->
+	
+<!--===============================================================================================-->
+	<script src="vendor/jquery/jquery-3.2.1.min.js"></script>
+<!--===============================================================================================-->
+	<script src="vendor/animsition/js/animsition.min.js"></script>
+<!--===============================================================================================-->
+	<script src="vendor/bootstrap/js/popper.js"></script>
+	<script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+<!--===============================================================================================-->
+	<script src="vendor/select2/select2.min.js"></script>
+<!--===============================================================================================-->
+	<script src="vendor/daterangepicker/moment.min.js"></script>
+	<script src="vendor/daterangepicker/daterangepicker.js"></script>
+<!--===============================================================================================-->
+	<script src="vendor/countdowntime/countdowntime.js"></script>
+<!--===============================================================================================-->
+	<script src="js/main.js"></script>
+    <!-- <script src="js/index.js"></script> -->
+    <script src="js/language_index.js"></script>
+    <script src="cordova.js"></script>
+
+</body>
+</html>
+
+<script>
+
+	$('.input100').each(function(){
+        $(this).on('blur', function(){
+            if($(this).val().trim() != "") {
+                $(this).addClass('has-val');
+            }
+            else {
+                $(this).removeClass('has-val');
+            }
+        })    
+    });
+  
+  
+    /*==================================================================
+    [ Validate ]*/
+    var input = $('.validate-input .input100');
+
+    $('#loginBtn').on('click',function(){
+        var check = true;
+		var ic = $('#ic').val();
+
+        for(var i=0; i<input.length; i++) {
+            if(validate(input[i]) == false){
+                showValidate(input[i]);
+                check=false;
+            }
+        }
+
+        if(check == true)
+        {
+			var link = "https://thailand.ganoclinic.com/api/getMemberLogin/"+ic;
+			$.ajax({
+			type: "GET",
+			url: link,
+			success: function(result){
+				var data = JSON.parse(result);
+				console.log(data);
+				if(data['status'] == "success")
+				{
+                    var mcode = data['message'][0]['MemberCode'];
+                    var pass = data['message'][0]['HyPassword'];
+					alert("Membercode รหัสสมาชิก: " + mcode + "\n" + "Password รหัสผ่าน: " + pass);
+				}
+				else
+				{
+					document.getElementById("msg").innerHTML = data['message'];
+				}
+
+			}
+			});
+
+        }
+        else
+        {
+            console.log("Empty");
+        }
+        
+    });
+
+
+    $('.validate-form .input100').each(function(){
+        $(this).focus(function(){
+			document.getElementById("msg").innerHTML = "";
+           hideValidate(this);
+        });
+    });
+
+    function validate (input) {
+        // if($(input).attr('type') == 'email' || $(input).attr('name') == 'email') {
+        //     if($(input).val().trim().match(/^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{1,5}|[0-9]{1,3})(\]?)$/) == null) {
+        //         return false;
+        //     }
+        // }
+        // else {
+            if($(input).val().trim() == ''){
+                return false;
+        //     }
+        }
+    }
+
+    function showValidate(input) {
+        var thisAlert = $(input).parent();
+
+        $(thisAlert).addClass('alert-validate');
+    }
+
+    function hideValidate(input) {
+        var thisAlert = $(input).parent();
+
+        $(thisAlert).removeClass('alert-validate');
+    }
+    
+    /*==================================================================
+    [ Show pass ]*/
+    // var showPass = 0;
+    // $('.btn-show-pass').on('click', function(){
+    //     if(showPass == 0) {
+    //         $(this).next('input').attr('type','text');
+    //         $(this).find('i').removeClass('zmdi-eye-off');
+    //         $(this).find('i').addClass('zmdi-eye');
+    //         showPass = 1;
+    //     }
+    //     else {
+    //         $(this).next('input').attr('type','password');
+    //         $(this).find('i').addClass('zmdi-eye-off');
+    //         $(this).find('i').removeClass('zmdi-eye');
+    //         showPass = 0;
+    //     }
+        
+    // });
+
+</script>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html
+  lang="en"
+  class="light-style layout-menu-fixed"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="assets/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8">
+	<meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="user-scalable=no, initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="icon" href="img/icon.png">
+
+    <title>Case Study</title>
+
+    <meta name="description" content="" />
+
+    <!-- Favicon -->
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="assets/css/demo.css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <link rel="stylesheet" href="assets/vendor/libs/apex-charts/apex-charts.css" />
+
+    <!-- Page CSS -->
+
+    <!-- Helpers -->
+    <script src="assets/vendor/js/helpers.js"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="assets/js/config.js"></script>
+  </head>
+
+  <body>
+    <div style="height:40px;"></div>
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        <!-- Menu -->
+
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+          <div class="app-brand demo" style="margin-top: 40px;">
+            <a href="dashboard.html" class="app-brand-link">
+              <span class="app-brand-logo demo">
+                <img style="width:65%;" src="img/logo.png"></img>
+              </span>
+            </a>
+
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1">
+
+            <!-- language selector -->
+            <li class="menu-item">
+              <div style="display: flex; margin:12px;">
+                <button id="btn-en" style="padding: 5px 10px; margin: 0 5px; border: 1px solid black; border-radius: 5px; background-color: blue; color: white; cursor: pointer; font-size: 12px;">EN</button>
+                <button id="btn-th" style="padding: 5px 10px; margin: 0 5px; border: 1px solid black; border-radius: 5px; background-color: white; color: black; cursor: pointer; font-size: 12px;">TH</button>
+              </div>
+            </li>
+
+            <!-- Dashboard -->
+            <li class="menu-item">
+              <a href="dashboard.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div class="translatedText" data-i18n="Analytics">Dashboard</div>
+              </a>
+            </li>
+
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Shopping</span>
+            </li>
+            <li class="menu-item">
+              <a href="product.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-cart"></i>
+                <div class="translatedText" data-i18n="Analytics">Shopping</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="shopping_order.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-receipt"></i>
+                <div class="translatedText" data-i18n="Analytics">Shopping Order</div>
+              </a>
+            </li>
+
+            <!-- start customize nav -->
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Statements</span>
+            </li>
+            <li class="menu-item">
+              <a href="bonus_summary.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bxs-file-doc"></i>
+                <div class="translatedText" data-i18n="Analytics">Bonus Statement</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="bonus_details.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bxs-file-doc"></i>
+                <div class="translatedText" data-i18n="Analytics">Summary Statement</div>
+              </a>
+            </li>
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Profile</span>
+            </li>
+            <li class="menu-item">
+              <a href="profile.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-user"></i>
+                <div class="translatedText" data-i18n="Analytics">My Profile</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="family_tree.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-sort-down"></i>
+                <div class="translatedText" data-i18n="Analytics">My Family Tree</div>
+              </a>
+            </li>
+            <!-- <li class="menu-item">
+              <a href="update_password.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-lock"></i>
+                <div class="translatedText" data-i18n="Analytics">Update Password</div>
+              </a>
+            </li> -->
+
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Others</span>
+            </li>
+
+            <li class="menu-item">
+              <a href="news.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-paperclip"></i>
+                <div class="translatedText" data-i18n="Analytics">News</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="events.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-paperclip"></i>
+                <div class="translatedText" data-i18n="Analytics">Events</div>
+              </a>
+          </li>
+
+            <li class="menu-item active">
+              <a href="casestudy.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-book"></i>
+                <div class="translatedText" data-i18n="Analytics">Case Study</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="voucher.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-gift"></i>
+                <div class="translatedText" data-i18n="Analytics">Voucher & Coupon</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="refer.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-share"></i>
+                <div class="translatedText" data-i18n="Analytics">Refer a friend</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="contactus.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-phone"></i>
+                <div class="translatedText" data-i18n="Analytics">Contact Us</div>
+              </a>
+            </li>
+
+            <li class="menu-item" id="coach_shopping_li" style="display: none;border-top: 1px solid transparent;border-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));border-image-slice: 1;">
+              <a href="coach_shopping.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-store"></i>
+                <div class="translatedText" style="font-weight: bold;" data-i18n="Analytics">Coach Shopping</div>
+              </a>
+            </li>
+
+            <li class="menu-item" id="coach_order_li" style="display: none;border-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));border-image-slice: 1;">
+              <a href="coach_shopping_order.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-receipt"></i>
+                <div class="translatedText" style="font-weight: bold;" data-i18n="Analytics">Coach Order</div>
+              </a>
+            </li>
+            <!-- end customize nav -->
+          </ul>
+          
+          <div style="padding: 10px; text-align: center; border-top: 1px solid #ddd; font-size: 14px; color: #666;">
+            <div style="display: flex;justify-content: center;"><div class="translatedText">App Version </div>: <span id="version_update"></span></div>
+            <div>Line ID: GANOAPP1</div>
+            <div>Facebook: GANO EXCEL Thailand </div>
+          </div>
+
+        </aside>
+        <!-- / Menu -->
+
+        <!-- Layout container -->
+        <div class="layout-page">
+          <!-- Navbar -->
+
+          <nav
+            class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+            id="layout-navbar"
+          >
+            <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+              <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+                <i class="bx bx-menu bx-sm"></i>
+              </a>
+            </div>
+
+            <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+              <!-- Search -->
+              
+              <div id="timeframe">
+
+              </div>
+              <!-- /Search -->
+
+              <ul class="navbar-nav flex-row align-items-center ms-auto">
+
+                <!-- User -->
+                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                  <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                    <div class="avatar avatar-online" style="height: auto;">
+                      <img id="profilepicture1" class="w-px-40 h-auto rounded-circle" />
+                    </div>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" href="javascript:void(0);">
+                        <div class="d-flex">
+                          <div class="flex-shrink-0 me-3">
+                            <div class="avatar avatar-online">
+                              <img id="profilepicture2" class="w-px-40 h-auto rounded-circle" />
+                            </div>
+                          </div>
+                          <div class="flex-grow-1">
+                            <span class="fw-semibold d-block" id="member_name">Member Name</span>
+                            <small class="text-muted" id="member_rank">Member position</small>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                    <li>
+                      <div class="dropdown-divider"></div>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="profile.html">
+                        <i class="bx bx-user me-2"></i>
+                        <span class="align-middle translatedText">My Profile</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="update_password.html">
+                        <i class="bx bx-lock me-2"></i>
+                        <span class="align-middle translatedText">Update Password</span>
+                      </a>
+                    </li>
+                    <li>
+                      <div class="dropdown-divider"></div>
+                    </li>
+                    <!-- <li>
+                      <a class="dropdown-item" href="share.html">
+                        <i class="bx bx-paper-plane"></i>
+                        <span class="align-middle translatedText">Share</span>
+                      </a>
+                    </li> -->
+                    <!-- <li>
+                      <div class="dropdown-divider"></div>
+                    </li> -->
+                    <li>
+                      <a class="dropdown-item" onclick="logout()" href="javascript:void(0);">
+                        <i class="bx bx-power-off me-2"></i>
+                        <span class="align-middle translatedText">Log Out</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <!--/ User -->
+              </ul>
+            </div>
+          </nav>
+
+          <!-- / Navbar -->
+
+          <!-- Content wrapper -->
+          <div class="content-wrapper">
+            <!-- Content -->
+
+            <div class="container-xxl flex-grow-1 container-p-y">
+            <h5 class="fw-bold pt-3 mb-4" style="display: flex;justify-content: space-between;align-items: center;flex-wrap: wrap;flex-direction: row;">
+                <h5 class="fw-bold py-3 mb-4"><a href="dashboard.html"><span class="text-muted fw-light translatedText">Dashboard</span></a> / <span class="translatedText">Case Study</span></h5>
+
+            </h5>
+            <!-- category -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <!-- something here -->
+                    <div class="card mb-4">
+                        <h5 class="card-header translatedText">Case Study</h5>
+                        <div style="display: flex;padding: 1.5rem 1.5rem;flex-direction: column;flex-wrap: wrap;justify-content: center;" id="case_study_list">
+
+
+                        </div>
+                        <!-- <hr class="my-0" /> -->
+
+                    </div>
+                    </div>
+                </div>
+
+              
+            </div>
+            <!-- / Content -->
+
+            <!-- Footer -->
+            <footer class="content-footer footer bg-footer-theme">
+              <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+                <div class="mb-2 mb-md-0">
+                  ©
+                  <script>
+                    document.write(new Date().getFullYear());
+                  </script>
+                  , made by Thailand Gano Excel
+                </div>
+              </div>
+            </footer>
+            <!-- / Footer -->
+
+            <div class="content-backdrop fade"></div>
+          </div>
+          <!-- Content wrapper -->
+        </div>
+        <!-- / Layout page -->
+      </div>
+
+      <!-- Overlay -->
+      <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+    <!-- / Layout wrapper -->
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="myModalLabel">Modal Title</h5>
+              <button type="button" class="close" onclick="closeModal()" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <!-- Content will be injected here by JavaScript -->
+              <p>This is the modal content.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+    <script src="assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="assets/vendor/libs/popper/popper.js"></script>
+    <script src="assets/vendor/js/bootstrap.js"></script>
+    <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="assets/vendor/js/menu.js"></script>
+    <!-- endbuild -->
+
+    <!-- Vendors JS -->
+    <script src="assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Page JS -->
+    <script src="assets/js/dashboards-analytics.js"></script>
+
+    <!-- Place this tag in your head or just before your close body tag. -->
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    <!-- include below js on every following page -->
+    <script src="js/nav.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/casestudy.js"></script>
+    <script src="cordova.js"></script>
+  </body>
+</html>

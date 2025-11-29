@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html
+  lang="en"
+  class="light-style layout-menu-fixed"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="assets/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8">
+	<meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="user-scalable=no, initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="icon" href="img/icon.png">
+
+    <title>Family Tree ต้นไม้ครอบครัวของฉัน</title>
+
+    <meta name="description" content="" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet"
+    />
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="assets/css/demo.css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <!-- Page CSS -->
+
+    <!-- Helpers -->
+    <script src="assets/vendor/js/helpers.js"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="assets/js/config.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  </head>
+
+  <style>
+    .input-with-icon {
+        position: relative;
+    }
+
+    .input-with-icon input[type="password"] {
+        padding-right: 36px; /* Make space for the eye icon */
+    }
+
+    .input-with-icon .toggle-password {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+    }
+
+    .bd-example-modal-lg .modal-dialog{
+    display: table;
+    position: relative;
+    margin: 0 auto;
+    top: calc(50% - 24px);
+  }
+  
+  .bd-example-modal-lg .modal-dialog .modal-content{
+    background-color: transparent;
+    border: none;
+    color: #696cff;
+  }
+</style>
+
+
+<style>
+  #treegrid {
+    /* width: 100%; */
+    white-space: nowrap;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  
+  #treegrid tr {
+    display: table-row;
+    cursor: default;
+  }
+  
+  /* Extra space between columns for readability */
+  #treegrid th,
+  #treegrid td {
+    padding-bottom: 3px;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  #treegrid tbody td {
+    cursor: default;
+  }
+  
+  #treegrid-col2 {
+    width: 40%;
+  }
+  
+  #treegrid th {
+    text-align: left;
+    background-color: #eee;
+  }
+  
+  #treegrid a {
+    padding-left: 0.25ch;
+    padding-right: 0.25ch;
+  }
+  
+  #treegrid tr:focus,
+  #treegrid td:focus,
+  #treegrid a:focus {
+    outline: 2px solid hsl(216deg 94% 70%);
+    background-color: hsl(216deg 80% 97%);
+  }
+  
+  #treegrid tr > td:not(:first-child),
+  #treegrid tr > th:not(:first-child) {
+    padding-left: 3ch;
+  }
+  
+  #treegrid a:focus {
+    border-bottom: none;
+  }
+  
+  /* Hide collapsed rows */
+  #treegrid tr.hidden {
+    display: none;
+  }
+  
+  /* Indents */
+  #treegrid tr[aria-level="2"] > td:first-child {
+    padding-left: 2.5ch;
+  }
+  
+  #treegrid tr[aria-level="3"] > td:first-child {
+    padding-left: 5ch;
+  }
+  
+  #treegrid tr[aria-level="4"] > td:first-child {
+    padding-left: 7.5ch;
+  }
+  
+  #treegrid tr[aria-level="5"] > td:first-child {
+    padding-left: 10ch;
+  }
+  
+  /* Collapse/expand icons */
+  #treegrid tr > td:first-child::before {
+    font-family: monospace;
+    content: " ";
+    display: inline-block;
+    width: 2ch;
+    height: 11px;
+    transition: transform 0.3s;
+    transform-origin: 5px 5px;
+  }
+  
+  #treegrid tr[aria-expanded] > td:first-child::before,
+  #treegrid td[aria-expanded]:first-child::before {
+    cursor: pointer;
+  
+    /* Load both right away so there is no lag when we need the other */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpolygon fill='black' points='2,0 2,10 10,5'%3E%3C/polygon%3E%3C/svg%3E%0A"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpolygon fill='hsl(216, 94%25, 50%25)' points='2,0 2,10 10,5'%3E%3C/polygon%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+  }
+  
+  #treegrid tr[aria-expanded="true"] > td:first-child::before,
+  #treegrid td[aria-expanded="true"]:first-child::before {
+    transform: rotate(90deg);
+  }
+  
+  #treegrid tr[aria-expanded]:focus > td:first-child::before,
+  #treegrid tr[aria-expanded] > td:focus:first-child::before,
+  #treegrid tr:focus > td[aria-expanded]:first-child::before,
+  #treegrid tr > td[aria-expanded]:focus:first-child::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpolygon fill='hsl(216, 94%25, 50%25)' points='2,0 2,10 10,5'%3E%3C/polygon%3E%3C/svg%3E%0A");
+  }
+  
+  
+  </style>
+
+  <body>
+    <div style="height:40px;"></div>
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        <!-- Menu -->
+
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+          <div class="app-brand demo" style="margin-top: 40px;">
+            <a href="dashboard.html" class="app-brand-link">
+              <span class="app-brand-logo demo">
+                <img style="width:65%;" src="img/logo.png"></img>
+              </span>
+            </a>
+
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1">
+
+            <!-- language selector -->
+            <li class="menu-item">
+              <div style="display: flex; margin:12px;">
+                <button id="btn-en" style="padding: 5px 10px; margin: 0 5px; border: 1px solid black; border-radius: 5px; background-color: blue; color: white; cursor: pointer; font-size: 12px;">EN</button>
+                <button id="btn-th" style="padding: 5px 10px; margin: 0 5px; border: 1px solid black; border-radius: 5px; background-color: white; color: black; cursor: pointer; font-size: 12px;">TH</button>
+              </div>
+            </li>
+
+            <!-- Dashboard -->
+            <li class="menu-item">
+              <a href="dashboard.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div class="translatedText" data-i18n="Analytics">Dashboard</div>
+              </a>
+            </li>
+
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Shopping</span>
+            </li>
+            <li class="menu-item">
+              <a href="product.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-cart"></i>
+                <div class="translatedText" data-i18n="Analytics">Shopping</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="shopping_order.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-receipt"></i>
+                <div class="translatedText" data-i18n="Analytics">Shopping Order</div>
+              </a>
+            </li>
+
+            <!-- start customize nav -->
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Statements</span>
+            </li>
+            <li class="menu-item">
+              <a href="bonus_summary.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bxs-file-doc"></i>
+                <div class="translatedText" data-i18n="Analytics">Bonus Statement</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="bonus_details.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bxs-file-doc"></i>
+                <div class="translatedText" data-i18n="Analytics">Summary Statement</div>
+              </a>
+            </li>
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Profile</span>
+            </li>
+            <li class="menu-item">
+              <a href="profile.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-user"></i>
+                <div class="translatedText" data-i18n="Analytics">My Profile</div>
+              </a>
+            </li>
+            <li class="menu-item active">
+              <a href="family_tree.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-sort-down"></i>
+                <div class="translatedText" data-i18n="Analytics">My Family Tree</div>
+              </a>
+            </li>
+            <!-- <li class="menu-item">
+              <a href="update_password.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-lock"></i>
+                <div class="translatedText" data-i18n="Analytics">Update Password</div>
+              </a>
+            </li> -->
+
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text translatedText">Others</span>
+            </li>
+
+            <li class="menu-item">
+              <a href="news.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-paperclip"></i>
+                <div class="translatedText" data-i18n="Analytics">News</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="events.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-paperclip"></i>
+                <div class="translatedText" data-i18n="Analytics">Events</div>
+              </a>
+          </li>
+
+            <li class="menu-item">
+              <a href="casestudy.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-book"></i>
+                <div class="translatedText" data-i18n="Analytics">Case Study</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="voucher.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-gift"></i>
+                <div class="translatedText" data-i18n="Analytics">Voucher & Coupon</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="refer.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-share"></i>
+                <div class="translatedText" data-i18n="Analytics">Refer a friend</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="contactus.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-phone"></i>
+                <div class="translatedText" data-i18n="Analytics">Contact Us</div>
+              </a>
+            </li>
+
+            <li class="menu-item" id="coach_shopping_li" style="display: none;border-top: 1px solid transparent;border-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));border-image-slice: 1;">
+              <a href="coach_shopping.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-store"></i>
+                <div class="translatedText" style="font-weight: bold;" data-i18n="Analytics">Coach Shopping</div>
+              </a>
+            </li>
+
+            <li class="menu-item" id="coach_order_li" style="display: none;border-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));border-image-slice: 1;">
+              <a href="coach_shopping_order.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-receipt"></i>
+                <div class="translatedText" style="font-weight: bold;" data-i18n="Analytics">Coach Order</div>
+              </a>
+            </li>
+            <!-- end customize nav -->
+          </ul>
+          <div style="padding: 10px; text-align: center; border-top: 1px solid #ddd; font-size: 14px; color: #666;">
+            <div style="display: flex;justify-content: center;"><div class="translatedText">App Version </div>: <span id="version_update"></span></div>
+            <div>Line ID: GANOAPP1</div>
+            <div>Facebook: GANO EXCEL Thailand </div>
+          </div>
+        </aside>
+        <!-- / Menu -->
+
+        <!-- Layout container -->
+        <div class="layout-page">
+          <!-- Navbar -->
+
+          <nav
+            class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+            id="layout-navbar"
+          >
+            <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+              <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+                <i class="bx bx-menu bx-sm"></i>
+              </a>
+            </div>
+
+            <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+              <!-- Search -->
+              <div id="timeframe">
+
+              </div>
+              <!-- /Search -->
+
+              <ul class="navbar-nav flex-row align-items-center ms-auto">
+
+
+                <!-- User -->
+                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                  <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                    <div class="avatar avatar-online" style="height: auto;">
+                      <img id="profilepicture1" class="w-px-40 h-auto rounded-circle" />
+                    </div>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" href="#">
+                        <div class="d-flex">
+                          <div class="flex-shrink-0 me-3">
+                            <div class="avatar avatar-online">
+                              <img id="profilepicture2" class="w-px-40 h-auto rounded-circle" />
+                            </div>
+                          </div>
+                          <div class="flex-grow-1">
+                            <span class="fw-semibold d-block" id="member_name">Member Name</span>
+                            <small class="text-muted" id="member_rank">Member position</small>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                    <li>
+                      <div class="dropdown-divider"></div>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="profile.html">
+                        <i class="bx bx-user me-2"></i>
+                        <span class="align-middle translatedText">My Profile</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="update_password.html">
+                        <i class="bx bx-lock me-2"></i>
+                        <span class="align-middle translatedText">Update Password</span>
+                      </a>
+                    </li>
+                    <!-- <li>
+                      <div class="dropdown-divider"></div>
+                    </li> -->
+                    <!-- <li>
+                      <a class="dropdown-item" href="share.html">
+                        <i class="bx bx-paper-plane"></i>
+                        <span class="align-middle translatedText">Share</span>
+                      </a>
+                    </li> -->
+                    <li>
+                      <div class="dropdown-divider"></div>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" onclick="logout()" href="javascript:void(0);">
+                        <i class="bx bx-power-off me-2"></i>
+                        <span class="align-middle translatedText">Log Out</span>
+                      </a>
+                    </li>
+ 
+                  </ul>
+                </li>
+                <!--/ User -->
+              </ul>
+            </div>
+          </nav>
+
+          <!-- / Navbar -->
+
+          <!-- Content wrapper -->
+          <div class="content-wrapper">
+            <!-- Content -->
+
+            <input type="hidden" id="bonus_month"/>
+            <input type="hidden" id="bonus_year"/>
+            <input type="hidden" id="level_selected"/>
+
+            <div class="container-xxl flex-grow-1 container-p-y">
+              <h5 class="fw-bold py-3 mb-4"><a href="dashboard.html"><span class="text-muted fw-light translatedText">Dashboard</span></a> / <span class="translatedText">My Family Tree</span></h5>
+
+              <div class="row">
+                <div class="col-md-12">
+                    <!-- something here -->
+                  <div class="card mb-4">
+                    <h5 class="card-header translatedText">My Family Tree</h5>
+                    <div style="padding-left: 10px;padding-bottom: 15px;">
+                        <div class="btn-group">
+                            <button
+                              type="button"
+                              class="btn btn-primary dropdown-toggle"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false"
+                              id="selectMonth"
+                            >
+                              <span class="translatedText">Select Month</span>
+                            </button>
+                            <ul class="dropdown-menu" id="month_list">
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('January มกราคม')">January มกราคม</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('February กุมภาพันธ์')">February กุมภาพันธ์</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('March มีนาคม')">March มีนาคม</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('April เมษายน')">April เมษายน</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('May พฤษภาคม')">May พฤษภาคม</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('June มิถุนายน')">June มิถุนายน</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('July กรกฎาคม')">July กรกฎาคม</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('August สิงหาคม')">August สิงหาคม</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('September กันยายน')">September กันยายน</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('October ตุลาคม')">October ตุลาคม</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('November พฤศจิกายน')">November พฤศจิกายน</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleMonthClick('December ธันวาคม')">December ธันวาคม</a></li>
+                            </ul>
+                        </div>
+                        <div class="btn-group">
+                            <button
+                              type="button"
+                              class="btn btn-primary dropdown-toggle"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false"
+                              id="selectYear"
+                            >
+                              <span class="translatedText">Select Year</span>
+                            </button>
+                            <ul class="dropdown-menu" id="year_list">
+
+                            </ul>
+                        </div>
+                        <div class="btn-group">
+                            <button
+                              type="button"
+                              class="btn btn-primary dropdown-toggle"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false"
+                              id="selectLevel"
+                            >
+                              1
+                            </button>
+                            <ul class="dropdown-menu" id="level_list">
+                                <li><a class="dropdown-item" href="javascript:void(0);"><span class="translatedText">Select Tree Level</span></a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('1')">1</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('2')">2</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('3')">3</a></li>
+                                <!-- <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('4')">4</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('5')">5</a></li> -->
+                                <!-- <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('6')">6</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('7')">7</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('8')">8</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('9')">9</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="handleLevelClick('10')">10</a></li> -->
+                            </ul>
+                        </div>
+                        <button type="button" onclick="getBonus()" class="btn btn-icon btn-primary ml-2">
+                            <span class="tf-icons bx bx-search"></span>
+                        </button>
+                    </div>
+                    <hr class="my-0" />
+
+                    <div style="width: 100%;">
+                      <div class="card-body" id="pdf" style="overflow: auto;">
+
+                          <!-- content -->
+                          <table id="treegrid"
+                              role="treegrid"
+                              aria-label="Inbox">
+                          <colgroup>
+                            <col id="treegrid-col1">
+                            <col id="treegrid-col2">
+                            <col id="treegrid-col3">
+                            <col id="treegrid-col4">
+                            <col id="treegrid-col5">
+                            <col id="treegrid-col6">
+                            <col id="treegrid-col7">
+                            <col id="treegrid-col8">
+                          </colgroup>
+                          <thead>
+                            <tr>
+                              <th scope="col">
+                                <span class="translatedText">Level No.</span>
+                              </th>
+                              <th scope="col2">
+                                <span class="translatedText">Member Code</span>
+                              </th>
+                              <th scope="col3">
+                                <span class="translatedText">Name</span>
+                              </th>
+                              <th scope="col4">
+                                <span class="translatedText">Rank</span>
+                              </th>
+                              <th scope="col5">
+                                PPV
+                              </th>
+                              <th scope="col6">
+                                PGPV
+                              </th>
+                              <th scope="col7">
+                                TGPV
+                              </th>
+                              <th scope="col8">
+                                ATGPV
+                              </th>
+
+                            </tr>
+                          </thead>
+                          <tbody id="meTree">
+
+                          </tbody>
+                        </table>
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Content -->
+
+            <!-- Footer -->
+            <footer class="content-footer footer bg-footer-theme">
+              <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+                <div class="mb-2 mb-md-0">
+                  ©
+                  <script>
+                    document.write(new Date().getFullYear());
+                  </script>
+                  , made by Thailand Gano Excel
+                </div>
+              </div>
+            </footer>
+            <!-- / Footer -->
+
+          </div>
+          <!-- Content wrapper -->
+        </div>
+        <!-- / Layout page -->
+      </div>
+
+      <!-- Overlay -->
+      
+    </div>
+    <!-- / Layout wrapper -->
+
+    <div class="modal fade bd-example-modal-lg loader" id="loader" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content" style="width: 48px;">
+                <span class="fa fa-spinner fa-spin fa-3x"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+    <script src="assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="assets/vendor/libs/popper/popper.js"></script>
+    <script src="assets/vendor/js/bootstrap.js"></script>
+    <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="assets/vendor/js/menu.js"></script>
+    <!-- endbuild -->
+
+    <!-- Vendors JS -->
+
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Page JS -->
+    <script src="assets/js/pages-account-settings-account.js"></script>
+
+    <!-- Place this tag in your head or just before your close body tag. -->
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    <!-- include below js on every following page -->
+    <script src="js/nav.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/family_tree.js"></script>
+    <script src="cordova.js"></script>
+  </body>
+</html>
